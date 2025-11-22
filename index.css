@@ -1,0 +1,163 @@
+/* Light Gradient Background  */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+  font-family: Poppins, sans-serif;
+  color: #333;
+}
+
+/*  Glass Card  */
+.game-card {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  padding: 30px;
+  width: 640px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  animation: cardFade 0.7s ease;
+}
+
+@keyframes cardFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.game-header h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 600;
+  background: linear-gradient(120deg, #005bea, #00c6fb);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.game-header p {
+  margin-top: 5px;
+  opacity: 0.7;
+  font-size: 14px;
+}
+
+/* Containers */
+.game-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/*  Board  */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 12px;
+}
+
+/*  Animated Square Buttons  */
+.square {
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.square:hover {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Click Animation  */
+.square:active {
+  transform: scale(0.92);
+}
+
+/* Winning Highlight  */
+.winner {
+  background: #40e35a !important;
+  color: white;
+  animation: pulse 0.8s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 10px #40e35a;
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #40e35a;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px #40e35a;
+  }
+}
+
+/*  Side Panel */
+.game-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 15px;
+}
+
+/* Status */
+.status {
+  font-size: 16px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Buttons */
+.button {
+  padding: 12px 22px;
+  background: linear-gradient(120deg, #00c6fb, #005bea);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Badge */
+.badge {
+  padding: 8px 18px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* Hint */
+.hint {
+  opacity: 0.6;
+  margin-top: 5px;
+  font-size: 12px;
+}
